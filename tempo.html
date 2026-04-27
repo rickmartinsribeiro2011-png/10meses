@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Nós 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: linear-gradient(120deg, #ff9a9e, #fad0c4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  flex-direction: column;
+  text-align: center;
+  color: #333;
+}
+
+h1 {
+  font-size: 2.5em;
+}
+
+#contador {
+  font-size: 1.5em;
+  margin-top: 20px;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+a {
+  margin-top: 20px;
+  text-decoration: none;
+  background: #ff4d6d;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Estamos juntos há 💖</h1>
+
+<div id="contador"></div>
+
+<a href="index.html">Inicio 💕</a>
+
+<script>
+const inicio = new Date("2025-06-27 00:00:00"); // MUDA A DATA AQUI
+
+function atualizar() {
+  const agora = new Date();
+  const diff = agora - inicio;
+
+  const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const horas = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const minutos = Math.floor((diff / (1000 * 60)) % 60);
+  const segundos = Math.floor((diff / 1000) % 60);
+
+  document.getElementById("contador").innerHTML =
+    `${dias} dias, ${horas} horas, ${minutos} min, ${segundos} seg`;
+}
+
+setInterval(atualizar, 1000);
+</script>
+<a href="carta.html"style="margin-top: 10px; display: inline-block; text-decoration: none; background: #ff4d6d; color: white; padding: 10px 20px; border-radius: 10px;">Ler uma carta 💌</a>
+<a href="amor.html"style="margin-top: 10px; display: inline-block; text-decoration: none; background: #ff4d6d; color: white; padding: 10px 20px; border-radius: 10px;">Pergunta importante 👀</a>
+<a href="tempo.html"style="margin-top: 10px; display: inline-block; text-decoration: none; background: #ff4d6d; color: white; padding: 10px 20px; border-radius: 10px;">Nosso tempo juntos ⏳</a>
+
+</body>
+
+</html>

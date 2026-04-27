@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>10 Meses 💖</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(120deg, #ff9a9e, #fad0c4);
+      color: #333;
+      text-align: center;
+    }
+    h1 {
+      margin-top: 40px;
+      font-size: 2.5em;
+    }
+    .container {
+      margin-top: 30px;
+    }
+    button {
+      display: block;
+      margin: 10px auto;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #ff4d6d;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #e63950;
+      transform: scale(1.05);
+    }
+    .resposta {
+      margin-top: 20px;
+      font-size: 18px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      background: rgba(255,255,255,0.7);
+      padding: 15px;
+      border-radius: 10px;
+    }
+    .cora {
+      position: fixed;
+      font-size: 20px;
+      animation: subir 4s linear infinite;
+    }
+    @keyframes subir {
+      from {transform: translateY(100vh); opacity: 1;}
+      to {transform: translateY(-10vh); opacity: 0;}
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Feliz 10 Meses 💖</h1>
+  <p>Clica em uma opção pra descobrir o quanto você é incrível!!</p>
+
+  <div class="container">
+    <button onclick="mostrar('beleza')">Você é linda 💕</button>
+    <button onclick="mostrar('fofa')">Você é perfeita 🥺</button>
+    <button onclick="mostrar('importante')">Você é tudo pra mim ❤️</button>
+    <button onclick="mostrar('especial')">Você é única ✨</button>
+  </div>
+
+  <div id="resposta" class="resposta"></div>
+
+  <script>
+    function mostrar(tipo) {
+      let texto = "";
+
+      if (tipo === 'beleza') {
+        texto = "Você é linda porque seu sorriso muda completamente o meu dia. Não importa como você esteja, pra mim você sempre vai ser a pessoa mais bonita do mundo.";
+      }
+      else if (tipo === 'fofa') {
+        texto = "Você é perfeita porque cada detalhe seu, até os mais simples, fazem você ser exatamente quem eu amo. Não tem nada em você que eu mudaria.";
+      }
+      else if (tipo === 'importante') {
+        texto = "Você é tudo pra mim porque desde que você entrou na minha vida, tudo ficou melhor. Você virou meu lugar seguro.";
+      }
+      else if (tipo === 'especial') {
+        texto = "Você é única porque ninguém no mundo tem o jeito que você tem. E é exatamente isso que faz eu te amar tanto.";
+      }
+
+      document.getElementById('resposta').innerText = texto;
+      criarCoracoes();
+    }
+
+    function criarCoracoes() {
+      for (let i = 0; i < 10; i++) {
+        let cora = document.createElement('div');
+        cora.classList.add('cora');
+        cora.innerText = '💖';
+        cora.style.left = Math.random() * 100 + 'vw';
+        cora.style.animationDuration = (Math.random() * 3 + 2) + 's';
+        document.body.appendChild(cora);
+
+        setTimeout(() => {
+          cora.remove();
+        }, 4000);
+      }
+    }
+  </script>
+ <a href="carta.html"style="margin-top: 10px; display: inline-block; text-decoration: none; background: #ff4d6d; color: white; padding: 10px 20px; border-radius: 10px;">Ler uma carta 💌</a>
+<a href="amor.html"style="margin-top: 10px; display: inline-block; text-decoration: none; background: #ff4d6d; color: white; padding: 10px 20px; border-radius: 10px;">Pergunta importante 👀</a>
+<a href="tempo.html"style="margin-top: 10px; display: inline-block; text-decoration: none; background: #ff4d6d; color: white; padding: 10px 20px; border-radius: 10px;">Nosso tempo juntos ⏳</a>
+</body>
+<canvas id="canvas"></canvas>
+
+<script>
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+let formando = false;
+
+// Fundo preto
+document.body.style.background = "black";
+
+// Forma do coração
+function heartShape(t) {
+  return {
+    x: 16 * Math.pow(Math.sin(t), 3),
+    y: -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t))
+  };
+}
+
+// Criar partículas (estrelas)
+function createParticles() {
+  particles = [];
+  for (let i = 0; i < 250; i++) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      targetX: Math.random() * canvas.width,
+      targetY: Math.random() * canvas.height,
+      speedX: (Math.random() - 0.5) * 1,
+      speedY: (Math.random() - 0.5) * 1
+    });
+  }
+}
+
+// Formar coração
+function formHeart() {
+  let i = 0;
+  for (let t = 0; t < Math.PI * 2; t += 0.04) {
+    let pos = heartShape(t);
+
+    if (particles[i]) {
+      particles[i].targetX = canvas.width/2 + pos.x * 10;
+      particles[i].targetY = canvas.height/2 + pos.y * 10;
+    }
+    i++;
+  }
+  formando = true;
+}
+
+// Voltar pro modo aleatório
+function disperse() {
+  particles.forEach(p => {
+    p.targetX = Math.random() * canvas.width;
+    p.targetY = Math.random() * canvas.height;
+  });
+  formando = false;
+}
+
+// Desenhar estrela
+function drawStar(x, y, r) {
+  ctx.beginPath();
+  for (let i = 0; i < 5; i++) {
+    ctx.lineTo(
+      x + r * Math.cos((18 + i * 72) * Math.PI / 180),
+      y - r * Math.sin((18 + i * 72) * Math.PI / 180)
+    );
+    ctx.lineTo(
+      x + (r/2) * Math.cos((54 + i * 72) * Math.PI / 180),
+      y - (r/2) * Math.sin((54 + i * 72) * Math.PI / 180)
+    );
+  }
+  ctx.closePath();
+  ctx.fillStyle = "white";
+  ctx.fill();
+}
+
+// Animação
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  particles.forEach(p => {
+
+    if (formando) {
+      // vai pro coração
+      p.x += (p.targetX - p.x) * 0.05;
+      p.y += (p.targetY - p.y) * 0.05;
+    } else {
+      // movimento aleatório
+      p.x += p.speedX;
+      p.y += p.speedY;
+
+      // rebater nas bordas
+      if (p.x < 0 || p.x > canvas.width) p.speedX *= -1;
+      if (p.y < 0 || p.y > canvas.height) p.speedY *= -1;
+    }
+
+    drawStar(p.x, p.y, 3);
+  });
+
+  requestAnimationFrame(animate);
+}
+
+// Clique alterna estado
+canvas.addEventListener("click", () => {
+  if (formando) {
+    disperse();
+  } else {
+    formHeart();
+  }
+});
+
+createParticles();
+animate();
+</script>
+</html>
